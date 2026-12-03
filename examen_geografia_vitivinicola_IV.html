@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examen · Geografía Vitivinícola IV</title>
+<style>
+:root{--bg:#faf7f5;--fg:#2a1f24;--card:#fff;--bd:#d9ccd0;--ac:#7a1f3d;--ok:#1f7a4a;--ko:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1418;--fg:#f0e6ea;--card:#271d22;--bd:#4a3a42;--ac:#e0809f;--ok:#5fcf93;--ko:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:16px}
+main{max-width:680px;margin:auto}h1{color:var(--ac);font-size:1.4rem}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px}
+.t{font-size:.8rem;color:var(--ac);text-transform:uppercase;letter-spacing:.05em}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;margin:5px 0;width:100%;text-align:left;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ac)}button:disabled{cursor:default}
+.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,transparent)}
+.p{height:6px;background:var(--bd);border-radius:3px;margin:8px 0 14px}.p i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.n{background:var(--ac);color:#fff;border:0;text-align:center;font-weight:600}
+li{margin:4px 0}
+</style></head><body><main><h1>🍷 Geografía Vitivinícola IV</h1><div id="a" class="c"></div></main>
+<script>
+const D={
+'Estados Unidos':[
+['Puesto de USA en producción mundial de vino (2025)','#2|#3|#4|#5',2],
+['Primera AVA de USA (1980)','Napa Valley|Augusta, Missouri|Sonoma|Willamette Valley',1],
+['Considerado el padre de la viticultura californiana','Robert Mondavi|Agoston Haraszthy|Charles Krug|Ernest Gallo',1],
+['El Juicio de París (Spurrier) ocurrió en','1966|1976|1986|1996',1],
+['% mínimo de uva del AVA (región) para indicarla en etiqueta','75%|85%|95%|100%',1],
+['Indicación de añada exige un mínimo de','75%|85%|95%|100%',1],
+['En el Three Tier System, el segundo escalón es el','Retailer|Distribuidor (wholesaler)|Productor|Importador',1],
+['La Escala Winkler (UC Davis) clasifica regiones por','Suelos|Acumulación de temperaturas|Precipitación|Altitud',1],
+['Meritage proviene de la unión de','merlot y heritage|merit y heritage|merit y vintage|mérito y terroir',1],
+['Hogar del pinot noir en Sonoma','Alexander Valley|Russian River Valley|Dry Creek Valley|Chalk Hill',1],
+['Hogar del cabernet sauvignon en Sonoma','Alexander Valley|Los Carneros|Bennett Valley|Russian River Valley',0],
+['“Capital del zinfandel” por sus viñas viejas','AVA Lodi|AVA Rutherford|AVA Walla Walla|AVA Oakville',0],
+['Subzona más fresca de Napa','Calistoga|St. Helena|Wild Horse Valley|Stags Leap District',2],
+['Perfil del cabernet de Napa','Fruta fresca, herbáceo, acidez +++|Fruta madura, tanino denso, alcohol +++|Floral, tanino sutil|Cítrico y mineral',1],
+['Cepa blanca estrella de Washington','Chardonnay|Riesling|Viognier|Albariño',1],
+['AVA de Washington con más bodegas prestigiosas y antiguas','Horse Heaven Hills|Walla Walla|Columbia Valley|Lodi',1],
+['Pionero del pinot noir en Oregon (1965)','Dick Erath|David Lett|Hermann Wiemer|Robert Parker',1],
+['Sub-AVA en la cima de la calidad de Willamette Valley','Dundee Hills|Oakville|Temecula|Lodi',0],
+['Central Valley produce del vino de California','25%|50%|75%|90%',2],
+['Cantidad de sub-AVAs de Napa Valley','7|12|17|27',2],
+['AVA Finger Lakes se destaca por','Cabernet y merlot|Riesling y gewürztraminer|Zinfandel|Syrah',1],
+['California produce cerca del 85% del vino de USA',true],
+['USA es el mayor consumidor de vino del mundo (consumo total)',true],
+['La Ley Seca en USA rigió entre 1920 y 1933',true],
+['Napa tiene más hectáreas que Sonoma',false],
+['La niebla de Sonoma ralentiza la madurez y preserva la acidez',true],
+['USA no tuvo relación con el problema de la filoxera',false],
+['El BATF regula las AVAs desde 1983',true],
+['La Fiebre del Oro impulsó la viticultura de Sierra Foothills',true],
+['El 77% del vino consumido en USA es importado',false],
+['Paso Robles es reconocida por blends estilo Rhône',true]],
+'Australia':[
+['Puesto de Australia en producción mundial 2025','#3|#4|#5|#7',2],
+['Padre de la viticultura australiana (1832)','James Busby|Max Schubert|Cyril Henschke|Donald Ziraldo',0],
+['Max Schubert creó Grange en','1851|1951|1976|1988',1],
+['Yellow Tail debutó en USA (2001) con','20 mil cajas|200 mil cajas|2 millones de cajas|20 millones de cajas',1],
+['Shiraz representa aprox. del viñedo australiano','8%|18%|28%|48%',2],
+['Penfolds pertenece a','Accolade|Treasury Wine Estates|Casella|Pernod Ricard',1],
+['Jacob’s Creek pertenece a','Pernod Ricard|Casella|Accolade|Australian Vintage',0],
+['Blend de IG: se indican regiones en orden descendente hasta','75%|85%|95%|100%',2],
+['Mención de un solo origen, cepa o añada: mínimo','75%|85%|95%|100%',1],
+['IG más prestigiosa para el cabernet sauvignon','Margaret River|Coonawarra|Clare Valley|Hunter Valley',1],
+['Suelo típico de Coonawarra','Terra rossa|Basáltico|Arena de playa|Loess',0],
+['Hill of Grace (Henschke) nace en','Barossa Valley|Eden Valley|Coonawarra|Margaret River',1],
+['Una viña “ancestral” (clasificación Barossa) tiene','35+ años|75+ años|100+ años|125+ años',3],
+['Rutherglen elabora sus fortificados con','Shiraz|Muscat (brown muscat)|Semillón|Pedro Ximénez',1],
+['Apera es el nombre australiano equivalente a','Porto|Sherry|Tokay|Madeira',1],
+['Región de Queensland con viñedos a más de 1000 msnm','Granite Belt|Rutherglen|Hunter Valley|Clare Valley',0],
+['Luke Lambert es devoto de la uva','Nebbiolo|Tempranillo|Grenache|Viognier',0],
+['Margaret River está en el estado de','South Australia|Victoria|Western Australia|Tasmania',2],
+['Tasmania se destaca por','Fortificados|Espumosos y pinot noir|Shiraz concentrado|Vinos a granel',1],
+['Hasta los 70 el 80% del vino australiano era dulce y fortificado',true],
+['Margaret River suele compararse con Bordeaux',true],
+['El semillón de Hunter se elabora con madera y cosecha tardía',false],
+['Coonawarra significa “madreselva”',true],
+['Cinco grupos concentran casi el 70% de la producción australiana',true],
+['Eden Valley y Clare Valley son territorios para el riesling',true],
+['Barossa Valley tiene clima fresco y marítimo',false],
+['El GIP busca también racionalizar el uso del agua',true]],
+'Nueva Zelanda':[
+['Primer viñedo de sauvignon blanc en Marlborough','1965|1975|1985|1995',1],
+['Porcentaje de la producción de NZ que se exporta','50%|70%|90%|100%',2],
+['Capital del sauvignon blanc','Hawke’s Bay|Marlborough|Martinborough|Gisborne',1],
+['Gimblett Gravels exige de uva del lugar','75%|85%|95%|100%',2],
+['Primera región de NZ con IG (1991)','Martinborough|Waipara|Gisborne|Nelson',0],
+['Método Marlborough: mínimo sobre lías','9 meses|12 meses|18 meses|36 meses',2],
+['Waiheke Island se destaca por','Sauvignon blanc|Blends estilo Bordeaux|Vino de hielo|Espumosos',1],
+['Marca de tapa a rosca que NZ lideró junto a Australia','Stelvin|Vino-Lok|Diam|Crown',0],
+['Región semicontinental con ~350 mm de lluvia','Central Otago|Auckland|Gisborne|Nelson',0],
+['NZ tiene el 1,5% de la viña mundial',true],
+['El sauvignon blanc de la Isla Norte es más fresco y vegetal que el de la Sur',false],
+['Gimblett Gravels es una IG basada en el suelo',true],
+['Método Marlborough es una categoría legal',false],
+['Awatere Valley es más frío que Wairau Valley',true]],
+'Canadá':[
+['Vidal blanc es un híbrido de','Ugni blanc x Seibel 4986|Folle blanche x riparia|Riesling x Silvaner|Gamay x Pinot',0],
+['Mínimo Baumé al prensado del icewine','28°|32°|35°|38°',1],
+['Okanagan Valley produce de la provincia','52%|72%|82%|100%',2],
+['Niagara Peninsula concentra de la uva del país','45%|60%|75%|90%',2],
+['VQA se sanciona en Ontario en','1974|1983|1988|1990',2],
+['Bodega fundada en 1974 por Ziraldo y Kaiser','Mission Hill|Inniskillin|Cave Spring|Cedar Creek',1],
+['Temperatura ideal de cosecha del icewine','-2 a -4 °C|-8 a -12 °C|-15 a -20 °C|0 °C',1],
+['Ontario produce el 80% del icewine canadiense',true],
+['En el icewine se puede corregir azúcar y acidez',false],
+['La DVA regional exige 85% de uva del área y solo viníferas',true],
+['Quebec y Nova Scotia están bajo el régimen VQA',false]],
+'Sudáfrica':[
+['Stellenbosch y Paarl pertenecen a','Coastal Region|Klein Karoo|Olifants River|Northern Cape',0],
+['Elgin y Walker Bay pertenecen a','Breede River Valley|Cape South Coast|Coastal Region|Klein Karoo',1]]};
+const Q=[];for(const s in D)D[s].forEach(q=>Q.push({s,q:q[0],o:typeof q[1]=='boolean'?['Verdadero','Falso']:q[1].split('|'),a:typeof q[1]=='boolean'?(q[1]?0:1):q[2],vf:typeof q[1]=='boolean'}));
+const A=document.getElementById('a');let L,i,sc,er;
+function start(){L=Q.slice().sort(()=>Math.random()-.5);i=0;sc=0;er=[];show()}
+function show(){if(i>=L.length)return end();const x=L[i];
+A.innerHTML=`<div class="t">${x.s} · ${x.vf?'Verdadero / Falso':'Opción múltiple'} · ${i+1}/${L.length}</div><div class="p"><i style="width:${i/L.length*100}%"></i></div><p><b>${x.vf?'¿Verdadero o falso? ':''}${x.q}</b></p><div id="o"></div><div id="f"></div>`;
+x.o.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>pick(k);document.getElementById('o').append(b)})}
+function pick(k){const x=L[i],bs=document.querySelectorAll('#o button');bs.forEach((b,j)=>{b.disabled=1;if(j==x.a)b.classList.add('ok')});
+if(k==x.a)sc++;else{bs[k].classList.add('ko');er.push(x)}
+document.getElementById('f').innerHTML=`<p>${k==x.a?'✅ Correcto':'❌ Incorrecto · respuesta: <b>'+x.o[x.a]+'</b>'}</p>`;
+const n=document.createElement('button');n.className='n';n.textContent=i+1<L.length?'Siguiente →':'Ver resultado';n.onclick=()=>{i++;show()};document.getElementById('f').append(n)}
+function end(){const p=Math.round(sc/L.length*100),b={};Q.forEach(x=>b[x.s]=b[x.s]||[0,0]);L.forEach(x=>b[x.s][1]++);L.forEach(x=>{if(!er.includes(x))b[x.s][0]++});
+A.innerHTML=`<h2>Resultado: ${sc}/${L.length} (${p}%)</h2><ul>${Object.entries(b).map(([s,v])=>`<li>${s}: ${v[0]}/${v[1]}</li>`).join('')}</ul>${er.length?'<h3>Para repasar</h3><ul>'+er.map(x=>`<li>${x.q} → <b>${x.o[x.a]}</b></li>`).join('')+'</ul>':'<p>🎉 ¡Sin errores!</p>'}<button class="n" onclick="start()">Reintentar (orden nuevo)</button>`}
+start();
+</script></body></html>

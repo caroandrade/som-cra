@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaderno de Cata — Whisky, Gin, Vodka y otros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#16231c;--paper:#f3ecd9;--paper-dim:#e9e0c8;--copper:#c1793b;--ink:#2a2418;--ink-soft:#5b5443;--amber:#d9a441;--wine:#8c3b3b;--ok:#4c7a4c;--bad:#a34b4b;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:radial-gradient(circle at 15% 0%,rgba(193,121,59,.12),transparent 45%),var(--bg);color:var(--paper);font-family:'Work Sans',sans-serif;min-height:100vh;}
+  .wrap{max-width:860px;margin:0 auto;padding:36px 20px 90px;}
+  header.hero{padding-bottom:24px;border-bottom:1px solid rgba(243,236,217,.18);margin-bottom:26px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;color:var(--copper);margin-bottom:10px;}
+  h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(28px,5vw,42px);margin:0 0 8px;}
+  .subtitle{color:var(--paper-dim);font-size:15.5px;max-width:60ch;line-height:1.55;}
+  nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;padding:10px 0 14px;background:linear-gradient(var(--bg) 78%,transparent);flex-wrap:wrap;}
+  .tab{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:9px 14px;border-radius:999px;border:1px solid rgba(243,236,217,.25);background:rgba(243,236,217,.04);color:var(--paper-dim);cursor:pointer;}
+  .tab.active{color:var(--ink);font-weight:600;}
+  .scorebar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:rgba(243,236,217,.06);border:1px solid rgba(243,236,217,.16);border-radius:14px;padding:14px 18px;margin-bottom:22px;}
+  .progress-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--paper-dim);}
+  .progress-track{flex:1;min-width:140px;height:8px;border-radius:999px;background:rgba(243,236,217,.12);overflow:hidden;}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--copper),var(--amber));transition:width .3s;}
+  button.action{font-family:'JetBrains Mono',monospace;font-size:12.5px;border:1px solid var(--copper);background:var(--copper);color:#1a1006;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600;}
+  button.action.ghost{background:transparent;color:var(--paper-dim);border-color:rgba(243,236,217,.3);}
+  .btnrow{display:flex;gap:10px;}
+  section.panel{display:none;} section.panel.active{display:block;}
+  .section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;}
+  .roman{font-family:'Fraunces',serif;font-weight:700;font-size:26px;color:var(--sec);}
+  .section-head h2{font-family:'Fraunces',serif;margin:0;font-size:22px;font-weight:600;}
+  .section-desc{color:var(--paper-dim);font-size:13.5px;margin:6px 0 22px;font-style:italic;}
+  .card{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 22px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);}
+  .qnum{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--copper);font-weight:600;margin-bottom:6px;}
+  .qtext{font-weight:600;font-size:15.5px;margin-bottom:12px;line-height:1.4;}
+  .opts{display:flex;flex-direction:column;gap:8px;}
+  .opts.tf{flex-direction:row;gap:10px;}
+  .opts.tf label.opt{flex:1;justify-content:center;font-weight:600;}
+  label.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;border:1px solid rgba(42,36,24,.14);cursor:pointer;font-size:14.5px;}
+  label.opt:hover{background:rgba(42,36,24,.05);}
+  label.opt input{accent-color:var(--copper);}
+  label.opt.correct{background:rgba(76,122,76,.16);border-color:var(--ok);}
+  label.opt.incorrect{background:rgba(163,75,75,.16);border-color:var(--bad);}
+  .expl{display:none;margin-top:12px;font-size:13px;color:var(--ink-soft);border-top:1px dashed rgba(42,36,24,.2);padding-top:10px;}
+  .expl.show{display:block;}
+  .scoreresult{text-align:center;padding:26px;background:rgba(243,236,217,.08);border:1px solid rgba(243,236,217,.2);border-radius:14px;margin-bottom:22px;display:none;font-family:'JetBrains Mono',monospace;}
+  .scoreresult.show{display:block;}
+  .scoreresult .big{font-family:'Fraunces',serif;font-size:44px;font-weight:700;color:var(--amber);}
+  .scoreresult .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-dim);margin-top:4px;}
+  .scoreresult .detail{font-size:12.5px;color:var(--paper-dim);margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Examen interactivo · 80 preguntas</div>
+    <h1>Cuaderno de Cata: Whisky, Gin, Vodka y otros</h1>
+    <div class="subtitle">Scotch, Irish, American y whiskies del mundo, gin y genever, vodka, shochu, calvados, cócteles y maridajes. Respondé y corregí al final: cada pregunta muestra su explicación.</div>
+  </header>
+
+  <div class="scoreresult" id="finalScore">
+    <div class="big" id="finalScoreNum">0 / 80</div>
+    <div class="lbl">Puntaje total</div>
+    <div class="detail" id="finalDetail"></div>
+  </div>
+
+  <div class="scorebar">
+    <div class="progress-label" id="progressLabel">0 / 80 respondidas</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="btnrow">
+      <button class="action" id="btnCheck">Corregir todo</button>
+      <button class="action ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs"></nav>
+  <section class="panel" id="panel-1" style="--sec:var(--amber)"></section>
+  <section class="panel" id="panel-2" style="--sec:var(--wine)"></section>
+</div>
+
+<script>
+const MC = [{"q":"¿Cuál es la referencia histórica más citada del primer Blended Scotch comercial?","opts":["Ballantine's Finest (1910)","Johnnie Walker Red Label (1909)","Dewar's White Label (1899)","Old Vatted Glenlivet (1860), de Andrew Usher"],"a":3,"e":"Andrew Usher es considerado pionero del blending comercial."},{"q":"¿Cuál es la graduación máxima de destilación permitida para el Scotch?","opts":["85 % vol.","94,8 % vol.","96,8 % vol.","90 % vol."],"a":1,"e":"El límite legal es 94,8 % vol., no 96,8 %."},{"q":"¿Cuál es el tiempo mínimo de maduración legal del Scotch?","opts":["1 año","3 años","5 años","2 años"],"a":1,"e":"Debe madurar al menos 3 años en roble de hasta 700 l."},{"q":"¿Cuál es la capacidad máxima de las barricas de roble para madurar Scotch?","opts":["200 litros","500 litros","700 litros","1.000 litros"],"a":2,"e":"La legislación habla de roble de hasta 700 l."},{"q":"¿Qué colorante está permitido para ajustar el Scotch?","opts":["Ninguno, está prohibido todo colorante","Cochinilla E120","Caramelo E150a","Azafrán"],"a":2,"e":"Se permite ajustar con agua y caramelo E150a."},{"q":"¿Qué caracteriza a un Single Malt Scotch?","opts":["Varias destilerías y cereales mezclados","Una destilería, 100 % cebada malteada y alambiques discontinuos","Columna de destilación continua","Mezcla de malt y grain"],"a":1,"e":"Single Malt: una sola destilería, cebada malteada, pot still."},{"q":"¿Qué caracteriza a un Single Grain Scotch?","opts":["Mezcla de varias destilerías","Se elabora solo con maíz y turba","Una destilería, puede incluir otros cereales y suele destilarse en columna","Solo cebada malteada en alambique"],"a":2,"e":"El Single Grain admite otros cereales y suele usar columna."},{"q":"¿Cómo se compone un Blended Scotch?","opts":["Solo de varios single grain","Solo de varios single malt","Mezcla de uno o más single malt y uno o más single grain","Whisky y alcohol neutro de caña"],"a":2,"e":"Es la combinación de malts y grains."},{"q":"¿Qué ocurre durante el malteado de la cebada?","opts":["Se fermenta con levaduras","Se activan enzimas que transforman el almidón en azúcares","Se tuesta para dar color al whisky","Se destila por primera vez"],"a":1,"e":"Se humedece para germinar y se seca para detener el proceso."},{"q":"¿Qué aporta la turba al quemarse durante el secado de la malta?","opts":["Notas cítricas","Notas florales","Notas ahumadas y fenólicas","Dulzor de vainilla"],"a":2,"e":"La turba es materia vegetal parcialmente descompuesta."},{"q":"¿Qué es el 'grist'?","opts":["Mosto fermentado","Destilado de baja graduación","Malta seca molida gruesa","Agua de maceración"],"a":2,"e":"Grist = malta molida; wort = mosto; wash = mosto fermentado."},{"q":"¿Cómo se llama el mosto azucarado obtenido de grist y agua?","opts":["Wash","Low wines","Wort","Grist"],"a":2,"e":"El wort es el mosto azucarado antes de fermentar."},{"q":"¿Cómo se llama el mosto fermentado con levadura?","opts":["Low wines","Feints","Wort","Wash"],"a":3,"e":"El wash pasa luego a la primera destilación."},{"q":"¿Qué son los 'low wines'?","opts":["Mosto sin fermentar","Cabezas descartadas","Destilado de baja graduación de la primera destilación","Whisky joven de 3 años"],"a":2,"e":"Son el resultado de la primera destilación."},{"q":"¿Qué significa la sigla NAS en un whisky?","opts":["No Age Statement","New American Scotch","Non Alcoholic Spirit","Natural Aged Spirit"],"a":0,"e":"NAS: sin declaración de edad."},{"q":"¿Qué es un 'finish' en whisky?","opts":["Una crianza final en otra barrica","El filtrado final","El agregado de agua al embotellar","El último corte de la destilación"],"a":0,"e":"Se completa la crianza en una barrica distinta."},{"q":"¿Qué región escocesa es una isla al sudoeste de la costa occidental?","opts":["Islay","Speyside","Lowlands","Highlands"],"a":0,"e":"Islay es una isla; Speyside es el valle del río Spey."},{"q":"¿Dónde se ubica la región de Speyside?","opts":["Al sur de Escocia","En una isla del oeste","En las Orcadas","En el valle del río Spey, al noreste"],"a":3,"e":"Lowlands es el sur; Speyside, el valle del Spey."},{"q":"¿Qué significa tomar un whisky 'neat'?","opts":["Con unas gotas de limón","Con soda","Con hielo","Solo, sin hielo ni mezcladores"],"a":3,"e":"Neat = solo."},{"q":"¿Qué define a un Irish Pot Still?","opts":["Mezcla de whisky y vodka","Solo cebada malteada en columna","Cereales varios en columna","Cebada malteada y sin maltear, destilada en alambique"],"a":3,"e":"Combina cebada malteada y sin maltear en pot still."},{"q":"¿Cuáles son los años de la Ley Seca en Estados Unidos?","opts":["1910–1920","1920–1933","1925–1940","1900–1915"],"a":1,"e":"Rigió de 1920 a 1933."},{"q":"¿Qué porcentaje mínimo de maíz debe tener un Bourbon?","opts":["70 %","30 %","80 %","51 %"],"a":3,"e":"Mínimo 51 % de maíz."},{"q":"¿Cuál es la graduación máxima de entrada a barrica del Bourbon?","opts":["40 % vol.","62,5 % vol.","50 % vol.","80 % vol."],"a":1,"e":"Destilado máx. 80 % y entrada a barrica máx. 62,5 %."},{"q":"¿Qué barricas exige el Bourbon?","opts":["Usadas de jerez","De castaño sin tostar","Usadas de vino tinto","Nuevas de roble carbonizadas"],"a":3,"e":"Siempre barricas nuevas de roble carbonizadas."},{"q":"¿Cuál es el porcentaje mínimo de centeno de un Rye whiskey?","opts":["40 %","20 %","80 %","51 %"],"a":3,"e":"Rye, wheat y malt requieren al menos 51 % del cereal."},{"q":"En el cuestionario, ¿qué cereal se asocia especialmente a Indiana?","opts":["Centeno","Cebada","Maíz","Arroz"],"a":0,"e":"Indiana se asocia especialmente al rye whiskey."},{"q":"¿Qué caracteriza a un American Single Malt?","opts":["100 % cebada malteada, de una sola destilería estadounidense","Mezcla de varias destilerías","Mínimo 51 % de maíz","Barricas usadas de bourbon obligatorias"],"a":0,"e":"A diferencia del Malt Whiskey (mín. 51 %), es 100 % cebada malteada."},{"q":"¿Cuáles son las IG francesas de whisky mencionadas?","opts":["Whisky Corse y Whisky Gascon","Whisky Normand y Whisky Provenzal","Whisky Bretagne y Whisky Alsacien","Whisky Bordelais y Whisky Champenois"],"a":2,"e":"Las IG son Whisky de Bretagne y Whisky Alsacien."},{"q":"¿A qué casa pertenece la destilería Yamazaki y la marca Hibiki?","opts":["Suntory","Chichibu","Nikka","Kirin"],"a":0,"e":"Suntory: Yamazaki/Hibiki."},{"q":"¿Qué destilerías corresponden a Nikka?","opts":["Chichibu y Fuji","Yoichi y Yamazaki","Yamazaki y Hakushu","Yoichi y Miyagikyo"],"a":3,"e":"Nikka: Yoichi y Miyagikyo."},{"q":"¿Qué diferencia al Genever del Gin?","opts":["Lleva anís como botánico principal","Se destila solo en columna","Mayor carácter de vino de malta y cereal","Es siempre incoloro y neutro"],"a":2,"e":"El Genever (Países Bajos/Bélgica) tiene más carácter de vino de malta."},{"q":"¿Cómo se elabora un gin Compound?","opts":["Envejeciendo en roble","Redestilando botánicos en alambique","Fermentando enebro","Alcohol neutro aromatizado por maceración o extractos, sin redestilar"],"a":3,"e":"Compound = aromatizado sin redestilación."},{"q":"¿Cómo se elabora un gin Distilled?","opts":["Fermentando cereales con botánicos","Solo macerando enebro en frío","Mezclando extractos sin destilar","Redestilando alcohol con botánicos"],"a":3,"e":"Distilled = alcohol redestilado con botánicos."},{"q":"¿Cuál es el máximo de azúcar de un London Dry según la definición UE citada?","opts":["0,1 g/l","10 g/l","1 g/l","5 g/l"],"a":0,"e":"London Dry es muy seco: máx. 0,1 g/l."},{"q":"¿Qué es cierto sobre el London Dry?","opts":["No es una DO; requiere redestilación con botánicos naturales","Debe tener enebro en cantidad mínima","Debe elaborarse en Londres","Puede aromatizarse con extractos artificiales"],"a":0,"e":"Es un estilo, no una denominación de origen."},{"q":"¿En qué destilería se elabora el Plymouth Gin?","opts":["Black Friars Distillery","Hayman's","Cadenhead's","Boord's Distillery"],"a":0,"e":"Plymouth es un gin de destilería histórica y estilo distintivo."},{"q":"¿Qué distingue a un Genever Oude de un Jonge?","opts":["Jonge se añeja en roble 10 años","Oude tiene más vino de malta y carácter cerealoso","Jonge tiene más vino de malta","Oude es siempre incoloro y sin cereal"],"a":1,"e":"Oude suele tener más vino de malta que Jonge."},{"q":"¿De qué país es el gin Ketel 1?","opts":["España","Países Bajos","Inglaterra","Escocia"],"a":1,"e":"Ketel 1: Países Bajos."},{"q":"¿De qué país es el gin Beefeater?","opts":["Inglaterra","Escocia","Francia","Países Bajos"],"a":0,"e":"Beefeater y Tanqueray: Inglaterra."},{"q":"¿En qué provincia argentina se elabora The Williams Casanegra?","opts":["Chubut","La Pampa","Mendoza","Río Negro"],"a":2,"e":"Según el cuestionario: The Williams Casanegra — Mendoza."},{"q":"¿De qué país es el gin G'Vine?","opts":["España","Francia","Escocia","Países Bajos"],"a":1,"e":"Saffron y G'Vine son franceses."},{"q":"¿Qué botánico caracteriza al Aquavit?","opts":["Anís estrellado","Comino","Enebro","Cardamomo"],"a":1,"e":"El comino es lo que lo caracteriza."},{"q":"¿Qué marca popularizó el vodka en Estados Unidos?","opts":["Absolut","Smirnoff","Stolichnaya","Grey Goose"],"a":1,"e":"Smirnoff fue la marca que lo popularizó en EE. UU."},{"q":"¿En qué país se origina el Shochu?","opts":["Tailandia","Japón","Corea","China"],"a":1,"e":"Honkaku Shochu: destilación única en alambique."},{"q":"¿En qué región de Francia se elabora el Calvados?","opts":["Alsacia","Bretaña","Cognac","Normandía"],"a":3,"e":"Calvados: Normandía, a base de manzana y pera."},{"q":"¿Qué ingredientes lleva un Black Russian?","opts":["Gin y vermut dry","Vodka y licor de café","Scotch y Drambuie","Bourbon y vermut rojo"],"a":1,"e":"Black Russian: vodka y licor de café."},{"q":"¿Qué guarnición distingue a un Gibson?","opts":["Un twist de naranja","Una cereza","Una cebollita","Una aceituna"],"a":2,"e":"Gibson: gin, vermut dry y cebollita."},{"q":"¿Cuál de estos Calvados exige un mínimo de 3 años de crianza?","opts":["Ninguno","Domfrontais","Calvados AOC genérico","Pays d'Auge"],"a":1,"e":"Domfrontais: 3 años; Calvados y Pays d'Auge suelen exigir 2."}];
+const TF = [{"q":"El Scotch debe elaborarse en Escocia con agua y cereales.","a":true,"e":"Es requisito base de la legislación Scotch."},{"q":"El Scotch puede destilarse hasta 96,8 % vol.","a":false,"e":"El límite es 94,8 % vol."},{"q":"El Scotch puede madurar como máximo 3 años.","a":false,"e":"Debe madurar al menos 3 años."},{"q":"Se permite ajustar el Scotch con agua y caramelo E150a.","a":true,"e":"Es el único ajuste permitido."},{"q":"Un Single Malt puede incluir otros cereales además de la cebada malteada.","a":false,"e":"El Single Malt es 100 % cebada malteada."},{"q":"Un Blended Scotch es una mezcla de single malt y single grain.","a":true,"e":"Mezcla de uno o más malts con uno o más grains."},{"q":"La cebada se usa en el malteado por su poder enzimático.","a":true,"e":"Aunque pueden malterarse otros cereales."},{"q":"Tomar un whisky 'neat' implica servirlo con hielo.","a":false,"e":"Neat es solo, sin hielo ni mezcladores."},{"q":"El Irish Pot Still se elabora con cebada malteada y sin maltear.","a":true,"e":"Se destila en alambique."},{"q":"La Ley Seca en Estados Unidos terminó en 1933.","a":true,"e":"Rigió de 1920 a 1933."},{"q":"Un Bourbon puede llevar aditivos de color o sabor.","a":false,"e":"No admite aditivos de color o sabor."},{"q":"La filtración con carbón es obligatoria para todo American Whiskey.","a":false,"e":"No es obligatoria para todos."},{"q":"Un Straight whiskey necesita un mínimo de 4 años de crianza.","a":false,"e":"El mínimo es 2 años; si tiene menos de 4, debe declararse la edad."},{"q":"El 'White Dog' es un destilado sin crianza.","a":true,"e":"Es el whiskey sin madurar."},{"q":"Tennessee y Bourbon son solo indicaciones de origen geográfico, sin requisitos de producción.","a":false,"e":"Son categorías con requisitos de producción."},{"q":"El Sour Mash es una práctica opcional.","a":true,"e":"Se agrega líquido y lías de fermentaciones anteriores."},{"q":"El Malt Whiskey estadounidense exige un mínimo de 51 % de cebada malteada.","a":true,"e":"Rye, wheat y malt: al menos 51 % del cereal."},{"q":"El Dry Martini se prepara con gin y vermut dry.","a":true,"e":"Se sirve con aceituna o twist."},{"q":"El Manhattan se prepara con vodka y vermut dry.","a":false,"e":"Lleva rye/bourbon, vermut rojo y bitters."},{"q":"El Rusty Nail se prepara con Scotch y Drambuie.","a":true,"e":"Es su receta clásica."},{"q":"El Negroni se prepara con gin, Campari y vermut rojo.","a":true,"e":"Receta clásica."},{"q":"El London Dry requiere redestilación con botánicos naturales.","a":true,"e":"Y azúcar muy bajo; enebro protagonista."},{"q":"El gin Compound se obtiene redestilando botánicos.","a":false,"e":"Eso es el gin Distilled; el Compound no se redestila."},{"q":"El comino es el botánico que caracteriza al Aquavit.","a":true,"e":"Característica distintiva del Aquavit."},{"q":"El vodka puede elaborarse a partir de papa.","a":true,"e":"También cereales u otras materias fermentables."},{"q":"Las diferencias sensoriales entre vodkas americanos y europeos son reglas legales.","a":false,"e":"Son tendencias comerciales, no reglas legales."},{"q":"El Calvados Domfrontais exige un mínimo de 30 % de pera.","a":true,"e":"Y destilación en columna."},{"q":"Mandinga, Oíd Mortales, Bosque, Terrier y Gina son marcas de gin artesanal argentino.","a":true,"e":"Según el cuestionario."},{"q":"Los blinis con caviar se maridan con vodka bien frío.","a":true,"e":"Maridaje clásico."},{"q":"El pecan pie se marida con bourbon.","a":true,"e":"Maridaje indicado en el cuestionario."},{"q":"Xoriguer y Gin Mare son gins de España.","a":true,"e":"Ambos son españoles."},{"q":"Hendrick's es un gin inglés.","a":false,"e":"Hendrick's es de Escocia."}];
+const ANS = { mc:{}, tf:{} };
+
+function buildMC(){
+  let h = '<div class="section-head"><span class="roman">I</span><h2>Opción múltiple</h2></div><p class="section-desc">Elegí la opción correcta en cada una de las '+MC.length+' preguntas.</p>';
+  MC.forEach((it,i)=>{
+    h += '<div class="card" data-id="mc-'+i+'"><div class="qnum">Pregunta '+(i+1)+'</div><div class="qtext">'+it.q+'</div><div class="opts">';
+    it.opts.forEach((o,oi)=>{ h += '<label class="opt" data-oi="'+oi+'"><input type="radio" name="mc-'+i+'" value="'+oi+'"> '+o+'</label>'; });
+    h += '</div><div class="expl">'+it.e+'</div></div>';
+  });
+  document.getElementById('panel-1').innerHTML = h;
+}
+function buildTF(){
+  let h = '<div class="section-head"><span class="roman">II</span><h2>Verdadero o falso</h2></div><p class="section-desc">Indicá si cada afirmación es verdadera o falsa ('+TF.length+' preguntas).</p>';
+  TF.forEach((it,i)=>{
+    h += '<div class="card" data-id="tf-'+i+'"><div class="qnum">Pregunta '+(MC.length+i+1)+'</div><div class="qtext">'+it.q+'</div><div class="opts tf">'+
+      '<label class="opt" data-oi="1"><input type="radio" name="tf-'+i+'" value="1"> Verdadero</label>'+
+      '<label class="opt" data-oi="0"><input type="radio" name="tf-'+i+'" value="0"> Falso</label>'+
+      '</div><div class="expl">'+it.e+'</div></div>';
+  });
+  document.getElementById('panel-2').innerHTML = h;
+}
+function bind(){
+  document.querySelectorAll('input[type=radio]').forEach(inp=>{
+    inp.addEventListener('change',e=>{
+      const [t,i] = e.target.name.split('-');
+      ANS[t][i] = parseInt(e.target.value);
+      updateProgress();
+    });
+  });
+}
+function updateProgress(){
+  const c = Object.keys(ANS.mc).length + Object.keys(ANS.tf).length;
+  document.getElementById('progressLabel').textContent = c+' / 80 respondidas';
+  document.getElementById('progressFill').style.width = (c/80*100)+'%';
+}
+function mark(card, chosen, correctVal){
+  card.querySelectorAll('label.opt').forEach(l=>{
+    const oi = parseInt(l.dataset.oi);
+    l.classList.remove('correct','incorrect');
+    if (oi === correctVal) l.classList.add('correct');
+    else if (oi === chosen) l.classList.add('incorrect');
+  });
+  card.querySelector('.expl').classList.add('show');
+}
+function grade(){
+  let mcOk = 0, tfOk = 0;
+  MC.forEach((it,i)=>{
+    const card = document.querySelector('[data-id="mc-'+i+'"]');
+    const ch = ANS.mc[i];
+    if (ch === it.a) mcOk++;
+    mark(card, ch, it.a);
+  });
+  TF.forEach((it,i)=>{
+    const card = document.querySelector('[data-id="tf-'+i+'"]');
+    const ch = ANS.tf[i];
+    const cv = it.a ? 1 : 0;
+    if (ch === cv) tfOk++;
+    mark(card, ch, cv);
+  });
+  const total = mcOk + tfOk;
+  document.getElementById('finalScoreNum').textContent = total+' / 80';
+  document.getElementById('finalDetail').textContent = 'Opción múltiple: '+mcOk+' / '+MC.length+' · Verdadero/Falso: '+tfOk+' / '+TF.length;
+  const fs = document.getElementById('finalScore'); fs.classList.add('show');
+  fs.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function reset(){
+  ANS.mc = {}; ANS.tf = {};
+  document.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);
+  document.querySelectorAll('label.opt').forEach(l=>l.classList.remove('correct','incorrect'));
+  document.querySelectorAll('.expl').forEach(e=>e.classList.remove('show'));
+  document.getElementById('finalScore').classList.remove('show');
+  updateProgress();
+}
+const TABS = [{id:1,label:'I · Opción múltiple',color:'var(--amber)'},{id:2,label:'II · Verdadero o falso',color:'var(--wine)'}];
+function showPanel(n){
+  document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>{
+    const a = parseInt(t.dataset.p)===n;
+    t.classList.toggle('active',a);
+    t.style.background = a ? t.dataset.c : '';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const nav = document.getElementById('tabs');
+nav.innerHTML = TABS.map(t=>'<div class="tab" data-p="'+t.id+'" data-c="'+t.color+'">'+t.label+'</div>').join('');
+nav.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPanel(parseInt(t.dataset.p))));
+buildMC(); buildTF(); bind(); showPanel(1); updateProgress();
+document.getElementById('btnCheck').addEventListener('click',grade);
+document.getElementById('btnReset').addEventListener('click',reset);
+</script>
+</body>
+</html>

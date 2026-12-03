@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geografía Vitivinícola IV | Práctica interactiva</title>
+<style>
+:root{--ink:#25251f;--muted:#6d6c63;--wine:#702d3d;--wine2:#8e4656;--cream:#f7f4ed;--paper:#fffdf8;--line:#e5dfd3;--green:#2d7457;--red:#a33d3d;--gold:#b58b45}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#43202b,#793747);color:#fff;padding:34px 20px 28px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}header .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;opacity:.8}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:500;margin:.35rem 0}header p{max-width:720px;color:#f1e7e4;margin:.5rem 0 0}
+main{padding:24px 0 50px}.topbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,button,select{font:inherit}.tab{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 15px;cursor:pointer;color:var(--ink)}.tab.active{background:var(--wine);color:white;border-color:var(--wine)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 24px #382b190b}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.progress{height:8px;background:#eee9df;border-radius:20px;overflow:hidden;margin:8px 0 24px}.progress>span{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+h2{font:500 clamp(1.4rem,3vw,1.9rem) Georgia,serif;margin:0 0 12px}.question{font-size:1.18rem;font-weight:650;margin:10px 0 18px}
+.options{display:grid;gap:10px}.option{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 15px;text-align:left;cursor:pointer;transition:.15s}.option:hover{border-color:var(--wine2);background:#fcf7f6}.option.selected{border:2px solid var(--wine);background:#f8eff0}.option.correct{border-color:var(--green);background:#edf7f1}.option.wrong{border-color:var(--red);background:#fbefef}
+.feedback{margin-top:16px;padding:13px 15px;border-radius:12px;background:#f2efe8;color:#514d43}.feedback.good{background:#edf7f1;color:#20563e}.feedback.bad{background:#fbefef;color:#873333}
+.controls{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap}button.primary{background:var(--wine);color:white;border:0;border-radius:999px;padding:11px 20px;cursor:pointer}button.secondary{background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 17px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+select{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px}
+.answer-input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-top:5px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#f4f0e8;border-radius:12px;padding:14px;text-align:center}.stat strong{display:block;font-size:1.55rem;color:var(--wine)}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.matchgrid select{width:100%}
+.country-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.country{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.country h3{margin:0 0 8px;color:var(--wine);font:600 1.15rem Georgia,serif}.country p{margin:5px 0;font-size:.92rem}.muted{color:var(--muted)}
+.hidden{display:none!important}.small{font-size:.85rem;color:var(--muted)}.pill{display:inline-block;background:#eee7dc;border-radius:20px;padding:3px 9px;font-size:.78rem;color:#5f5140}
+@media(max-width:600px){.statgrid{grid-template-columns:1fr 1fr}.matchgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Sommelier · Geografía vitivinícola IV</div><h1>Australia, Canadá, EE. UU., Nueva Zelanda y Sudáfrica</h1><p>Práctica interactiva basada en el cuadro comparativo revisado. Respondé, recibí una explicación y repetí las preguntas para fijar los datos.</p></div></header>
+<main class="wrap">
+<div class="topbar"><div class="tabs">
+<button class="tab active" data-view="quiz">Evaluación</button><button class="tab" data-view="matching">Relacionar</button><button class="tab" data-view="study">Repasar</button>
+</div><div><label class="small" for="mode">Tipo de práctica </label><select id="mode"><option value="all">Todas las preguntas</option><option value="choice">Opción múltiple</option><option value="tf">Verdadero o falso</option><option value="short">Respuesta breve</option></select></div></div>
+
+<section id="quiz" class="panel">
+<div class="meta"><span id="counter">Pregunta 1</span><span id="score">Aciertos: 0</span></div><div class="progress"><span id="bar"></span></div>
+<div class="pill" id="category">Datos generales</div><div class="question" id="prompt"></div><div id="answerArea"></div><div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="controls"><button class="secondary" id="restart">Reiniciar</button><button class="primary" id="check" disabled>Comprobar</button><button class="primary hidden" id="next">Siguiente</button></div>
+</section>
+
+<section id="matching" class="panel hidden"><h2>Relacioná cada país con su dato</h2><p class="muted">Elegí la respuesta que corresponde a cada país. Al finalizar, comprobá tus asociaciones.</p><div id="matchArea" class="matchgrid"></div><div class="controls"><button class="secondary" id="resetMatch">Reiniciar</button><button class="primary" id="checkMatch">Comprobar relaciones</button></div><div id="matchFeedback" class="feedback hidden"></div></section>
+
+<section id="study" class="panel hidden"><h2>Ficha rápida de repaso</h2><p class="muted">Consultá los datos centrales antes de volver a la evaluación.</p><div class="country-cards" id="cards"></div></section>
+<p class="small" style="margin:16px 4px">Nota: los puestos y volúmenes se presentan tal como figuran en el cuadro comparativo revisado y en los apuntes de cátedra utilizados para esa revisión.</p>
+</main>
+<script>
+const questions = [
+{t:"choice",c:"Superficie",q:"¿Qué país presenta la mayor superficie cultivada del grupo?",o:["Estados Unidos","Australia","Sudáfrica","Nueva Zelanda"],a:0,e:"Estados Unidos: 415.000 ha. Australia registra 158.961 ha; Sudáfrica 109.000 ha y Nueva Zelanda unas 41.000 ha."},
+{t:"choice",c:"Producción",q:"¿Qué puesto por producción ocupa Estados Unidos en el cuadro?",o:["#2"," #4","#7","#13"],a:1,e:"Estados Unidos figura en el puesto #4, con aproximadamente 20 millones de hl."},
+{t:"choice",c:"Producción",q:"¿Cuál es el puesto por producción de Australia?",o:["#5","#11","#7","#13"],a:0,e:"Australia ocupa el puesto #5 por producción (11,3 millones de hl). El #11 corresponde a su puesto por superficie en el apunte original."},
+{t:"choice",c:"Producción",q:"¿Qué país aparece con 10,2 millones de hl y puesto #7?",o:["Canadá","Nueva Zelanda","Sudáfrica","Estados Unidos"],a:2,e:"Sudáfrica: puesto #7 y 10,2 millones de hl."},
+{t:"choice",c:"Historia",q:"¿Quién es el referente de la viticultura californiana que fundó Buena Vista Winery en 1857?",o:["James Busby","Agoston Haraszthy","Abraham Perold","Jean-Louis Vidal"],a:1,e:"Agoston Haraszthy fundó Buena Vista Winery (Sonoma) en 1857."},
+{t:"choice",c:"Historia",q:"¿Quién creó el Pinotage en 1925?",o:["Abraham Perold","James Busby","Jean-Louis Vidal","Agoston Haraszthy"],a:0,e:"Abraham Perold es el creador del Pinotage."},
+{t:"choice",c:"Historia",q:"¿Qué figura llevó esquejes europeos a Hunter Valley en 1832?",o:["Schloss Johannisberg","James Busby","Agoston Haraszthy","Abraham Perold"],a:1,e:"James Busby llevó esquejes europeos a Hunter Valley en 1832."},
+{t:"choice",c:"Historia",q:"Según el material, ¿qué hecho se asocia a James Busby en Nueva Zelanda?",o:["Primera AVA de Augusta","Desarrollo de Vidal blanc","Primer vino en Northland, 1836","Creación del Pinotage"],a:2,e:"El apunte asocia a James Busby con el primer vino en Northland en 1836."},
+{t:"choice",c:"Cepas",q:"¿Qué variedad es la cepa emblemática de Nueva Zelanda?",o:["Shiraz","Pinotage","Sauvignon blanc","Zinfandel"],a:2,e:"Sauvignon blanc es la cepa emblemática de Nueva Zelanda."},
+{t:"choice",c:"Cepas",q:"¿Qué variedad es la cepa emblema de Australia?",o:["Vidal blanc","Shiraz","Zinfandel","Chenin blanc"],a:1,e:"Shiraz es la cepa emblema de Australia."},
+{t:"choice",c:"Cepas",q:"¿Qué variedad es representativa de California?",o:["Zinfandel","Pinotage","Sauvignon blanc","Vidal blanc"],a:0,e:"Zinfandel es una variedad representativa de California. Chardonnay y Cabernet Sauvignon también están muy plantadas en EE. UU."},
+{t:"choice",c:"Cepas",q:"¿Qué variedad híbrida desarrolló Jean-Louis Vidal?",o:["Pinotage","Vidal blanc","Shiraz","Chenin blanc"],a:1,e:"Vidal blanc: híbrido de Ugni blanc × Seibel 4986."},
+{t:"choice",c:"Cepas",q:"¿Qué cruce da origen al Pinotage?",o:["Ugni blanc × Seibel 4986","Pinot noir × Cinsault","Chardonnay × Riesling","Shiraz × Cabernet Sauvignon"],a:1,e:"Pinotage = Pinot noir × Cinsault. En Sudáfrica, Cinsault también se llamó Hermitage."},
+{t:"choice",c:"Regiones",q:"¿En qué provincia canadiense se encuentra Niagara Peninsula?",o:["British Columbia","Ontario","Alberta","Quebec"],a:1,e:"Niagara Peninsula se encuentra en Ontario."},
+{t:"choice",c:"Regiones",q:"¿Qué región sudafricana aparece junto con Franschhoek y Swartland?",o:["Marlborough","Barossa Valley","Stellenbosch","Okanagan Valley"],a:2,e:"Stellenbosch, Franschhoek, Swartland y Constantia son zonas destacadas de Sudáfrica."},
+{t:"choice",c:"Regiones",q:"¿Qué región australiana se destaca por viñas antiguas de Shiraz?",o:["Barossa Valley","Central Otago","Niagara Peninsula","Marlborough"],a:0,e:"Barossa alberga viñas antiguas de Shiraz."},
+{t:"choice",c:"Regiones",q:"¿Qué región es especialmente reconocida en Nueva Zelanda?",o:["Constantia","Marlborough","Coonawarra","Sonoma"],a:1,e:"Marlborough es una de las principales zonas destacadas de Nueva Zelanda."},
+{t:"choice",c:"Vinos y estilos",q:"¿Qué vino de hielo se asocia con Canadá?",o:["Apera","Icewine","Topaque","Vin de Constance"],a:1,e:"Icewine es el vino de hielo canadiense destacado en el cuadro."},
+{t:"choice",c:"Vinos y estilos",q:"¿Qué nombre corresponde al espumoso sudafricano elaborado por método tradicional?",o:["Cap Classique","Topaque","Apera","Icewine"],a:0,e:"Cap Classique es el espumoso sudafricano elaborado por método tradicional."},
+{t:"choice",c:"Vinos y estilos",q:"¿Cuál es la denominación australiana que reemplazó el nombre Tokay?",o:["Tokaji","Topaque","Tawny","Apera"],a:1,e:"Topaque es el nombre actual; antes se llamaba Tokay. No debe confundirse con Tokaji, asociado a Hungría."},
+{t:"choice",c:"Vinos y estilos",q:"¿Qué nombre se utiliza en Australia para un vino de estilo Jerez?",o:["Tawny","Apera","Topaque","Cap Classique"],a:1,e:"Apera es el nombre australiano para un vino de estilo Jerez."},
+{t:"choice",c:"Instituciones",q:"¿Qué significa la sigla VQA en Canadá?",o:["Vineyard Quality Australia","Vintners Quality Alliance","Viticulture Quebec Association","Vintages Quality Appellation"],a:1,e:"VQA significa Vintners Quality Alliance. Se aplica en Ontario y British Columbia."},
+{t:"choice",c:"Instituciones",q:"¿Qué describe el Three-Tier System de Estados Unidos?",o:["Tres niveles de clasificación de viñedos","Productores → distribuidores → minoristas","Tres regiones vitícolas principales","Tres categorías de vinos dulces"],a:1,e:"El sistema separa productores, distribuidores y minoristas."},
+{t:"tf",c:"Verdadero o falso",q:"La primera AVA de Estados Unidos fue Augusta, en Missouri, en 1980.",a:true,e:"Verdadero. Augusta (Missouri) fue la primera AVA en 1980."},
+{t:"tf",c:"Verdadero o falso",q:"Vin de Constance debe describirse como un vino tipo Oporto.",a:false,e:"Falso. Es un vino dulce histórico de Constantia, Sudáfrica; no corresponde clasificarlo como tipo Oporto."},
+{t:"tf",c:"Verdadero o falso",q:"El puesto #11 de Australia corresponde a producción.",a:false,e:"Falso. #11 corresponde a superficie; por producción ocupa el puesto #5."},
+{t:"tf",c:"Verdadero o falso",q:"La superficie cultivada de Canadá indicada en el cuadro revisado es 12.565 ha.",a:true,e:"Verdadero. El cuadro revisado indica 12.565 ha."},
+{t:"tf",c:"Verdadero o falso",q:"El programa Sustainable Winegrowing New Zealand está vigente desde 1995.",a:true,e:"Verdadero. El cuadro lo señala como vigente desde 1995."},
+{t:"tf",c:"Verdadero o falso",q:"Topaque y Tokaji son dos nombres intercambiables para el mismo vino.",a:false,e:"Falso. Topaque (antes Tokay) es australiano; Tokaji se asocia a Hungría."},
+{t:"short",c:"Respuesta breve",q:"Escribí el nombre de la variedad emblemática de Nueva Zelanda.",a:["sauvignon blanc"],e:"Sauvignon blanc."},
+{t:"short",c:"Respuesta breve",q:"¿En qué año se creó el Pinotage?",a:["1925"],e:"1925, por Abraham Perold."},
+{t:"short",c:"Respuesta breve",q:"¿Cuántas hectáreas cultivadas registra Sudáfrica?",a:["109000","109.000","109 000"],e:"109.000 ha."},
+{t:"short",c:"Respuesta breve",q:"¿Qué sigla identifica el sistema estadounidense de productores, distribuidores y minoristas?",a:["three tier system","three-tier system"],e:"Three-Tier System."},
+{t:"short",c:"Respuesta breve",q:"¿Cómo se llama la variedad híbrida canadiense desarrollada por Jean-Louis Vidal?",a:["vidal blanc","vidal"],e:"Vidal blanc."}
+];
+const countryData=[
+["Estados Unidos","415.000 ha · puesto #4 · aprox. 20 millones hl","Zinfandel · California, Oregon, Washington y New York","Agoston Haraszthy · Augusta AVA (1980) · Three-Tier System"],
+["Canadá","12.565 ha · aprox. 656.000 hl · puesto #28","Vidal blanc · Ontario (Niagara Peninsula) y British Columbia (Okanagan Valley)","Icewine · VQA = Vintners Quality Alliance · Jean-Louis Vidal"],
+["Sudáfrica","109.000 ha · puesto #7 · 10,2 millones hl","Pinotage y Chenin blanc (Steen) · Stellenbosch, Franschhoek, Swartland y Constantia","Abraham Perold (1925) · Vin de Constance · Cap Classique"],
+["Australia","158.961 ha · puesto #5 · 11,3 millones hl","Shiraz · Barossa Valley, Eden Valley, Coonawarra, Margaret River y Tasmania","James Busby (1832) · Apera, Tawny y Topaque · viñas viejas de Shiraz"],
+["Nueva Zelanda","41.000 ha aprox. · puesto #13 · 2,8 millones hl","Sauvignon blanc · Marlborough, Central Otago, Hawke’s Bay, Martinborough y Nelson","James Busby (1836) · espumosos de método tradicional · Sustainable Winegrowing NZ"]
+];
+const matches=[
+["Estados Unidos","Primera AVA: Augusta (Missouri), 1980"],
+["Canadá","Icewine y VQA"],
+["Sudáfrica","Pinotage y Cap Classique"],
+["Australia","Shiraz y Topaque"],
+["Nueva Zelanda","Sauvignon blanc y Marlborough"]
+];
+let pool=[],idx=0,score=0,answered=false,selected=null;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){const m=$("mode").value;pool=shuffle(questions.filter(q=>m==="all"||q.t===m));idx=0;score=0;answered=false;render()}
+function render(){
+ if(idx>=pool.length){finish();return}
+ const q=pool[idx];answered=false;selected=null;
+ $("counter").textContent=`Pregunta ${idx+1} de ${pool.length}`;$("score").textContent=`Aciertos: ${score}`;
+ $("bar").style.width=`${idx/pool.length*100}%`;$("category").textContent=q.c;$("prompt").textContent=q.q;
+ $("feedback").className="feedback hidden";$("feedback").textContent="";
+ $("check").classList.remove("hidden");$("next").classList.add("hidden");$("check").disabled=true;
+ const area=$("answerArea");area.innerHTML="";
+ if(q.t==="choice"||q.t==="tf"){
+  const opts=q.t==="tf"?["Verdadero","Falso"]:q.o;
+  const div=document.createElement("div");div.className="options";
+  opts.forEach((v,i)=>{const b=document.createElement("button");b.className="option";b.textContent=v;b.onclick=()=>{if(answered)return;selected=i;[...div.children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("check").disabled=false};div.appendChild(b)});
+  area.appendChild(div);
+ }else{
+  const inp=document.createElement("input");inp.className="answer-input";inp.placeholder="Escribí tu respuesta…";inp.id="shortAnswer";inp.oninput=()=>{$("check").disabled=!inp.value.trim()};area.appendChild(inp);inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("check").disabled)check()});
+ }
+}
+function normalize(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,]/g,"").trim()}
+function check(){
+ if(answered)return;const q=pool[idx];let ok=false;let chosen;
+ if(q.t==="short"){chosen=$("shortAnswer").value;ok=q.a.some(x=>normalize(chosen)===normalize(x))}
+ else{chosen=selected;const correct=q.t==="tf"?(q.a?0:1):q.a;ok=chosen===correct}
+ answered=true;if(ok)score++;
+ $("score").textContent=`Aciertos: ${score}`;
+ if(q.t!=="short"){
+  const opts=[...$("answerArea").querySelectorAll(".option")];const correct=q.t==="tf"?(q.a?0:1):q.a;opts.forEach((b,i)=>{if(i===correct)b.classList.add("correct");else if(i===selected&&!ok)b.classList.add("wrong")});
+ }
+ $("feedback").className="feedback "+(ok?"good":"bad");$("feedback").innerHTML=(ok?"¡Correcto! ":"Todavía no. ")+q.e;
+ $("check").classList.add("hidden");$("next").classList.remove("hidden");$("next").textContent=idx===pool.length-1?"Ver resultado":"Siguiente";
+}
+function finish(){
+ $("counter").textContent="Práctica terminada";$("bar").style.width="100%";$("category").textContent="Resultado";$("prompt").textContent="¡Terminaste esta ronda!";
+ $("answerArea").innerHTML=`<div class="statgrid"><div class="stat"><strong>${score}</strong>Aciertos</div><div class="stat"><strong>${pool.length-score}</strong>Para repasar</div><div class="stat"><strong>${Math.round(score/pool.length*100)}%</strong>Resultado</div></div><p>${score/pool.length>=.85?"¡Muy buen dominio!":score/pool.length>=.6?"Buen avance. Repasá las respuestas incorrectas y volvé a intentarlo.":"Conviene repasar las fichas y repetir la práctica."}</p>`;
+ $("feedback").className="feedback hidden";$("check").classList.add("hidden");$("next").classList.add("hidden");
+}
+$("check").onclick=check;$("next").onclick=()=>{idx++;render()};$("restart").onclick=start;$("mode").onchange=start;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["quiz","matching","study"].forEach(v=>$(v).classList.toggle("hidden",v!==b.dataset.view))});
+function buildMatches(){
+ const area=$("matchArea");area.innerHTML="";const opts=shuffle(matches.map(x=>x[1]));
+ matches.forEach(([country],i)=>{const label=document.createElement("label");label.innerHTML=`<strong>${country}</strong>`;const sel=document.createElement("select");sel.dataset.answer=i;sel.innerHTML='<option value="">Elegí un dato…</option>'+opts.map(v=>`<option>${v}</option>`).join("");label.appendChild(sel);area.appendChild(label)});
+ $("matchFeedback").className="feedback hidden";
+}
+$("checkMatch").onclick=()=>{const sels=[...$("matchArea").querySelectorAll("select")];let n=0;sels.forEach(s=>{const good=s.value===matches[Number(s.dataset.answer)][1];if(good)n++;s.style.borderColor=good?"#2d7457":"#a33d3d"});$("matchFeedback").className="feedback "+(n===5?"good":"");$("matchFeedback").textContent=`Resultado: ${n} de 5 asociaciones correctas. ${n===5?"¡Excelente!":"Revisá las asociaciones marcadas y probá otra vez."}`};
+$("resetMatch").onclick=buildMatches;
+$("cards").innerHTML=countryData.map(c=>`<article class="country"><h3>${c[0]}</h3><p><b>Superficie / producción</b><br>${c[1]}</p><p><b>Cepas y regiones</b><br>${c[2]}</p><p><b>Historia y particularidades</b><br>${c[3]}</p></article>`).join("");
+buildMatches();start();
+</script>
+</body></html>
